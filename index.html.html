@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DS Consultores | Auditoría, Consultoría, Power Bi</title>
+  <style>
+    :root {
+      --bg-dark: #000000;
+      --bg-section-dark: #111111;
+      --bg-light: #ffffff;
+      --bg-gray: #f4f4f4;
+      --accent-green: #86bc25;
+      --accent-blue: #0076a8;
+      --accent-blue-hover: #005587;
+      --text-light: #ffffff;
+      --text-muted: #b0b0b0;
+      --text-dark: #1d1d1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background-color: var(--bg-light);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* BARRA DE NAVEGACIÓN */
+    header {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #222;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo span.dot {
+      color: var(--accent-green);
+      font-size: 2.1rem;
+      line-height: 0;
+      margin-left: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-green);
+      transition: color 0.2s ease;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .location-pill {
+      border: 1px solid #333;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: #e0e0e0;
+    }
+
+    .btn-nav-quote {
+      background-color: var(--accent-green);
+      color: #000000;
+      border: none;
+      padding: 0.45rem 1.1rem;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-nav-quote:hover {
+      opacity: 0.9;
+    }
+
+    /* HERO PRINCIPAL */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, #060a0e 0%, #090e14 52%, #0d161f 100%);
+      color: var(--text-light);
+      padding: 4.5rem 2rem 2.5rem;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 400px;
+      background: radial-gradient(ellipse at center, rgba(134, 188, 37, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-main {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 2.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      width: 100%;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1.2rem, 2.3vw, 1.7rem);
+      font-weight: 600;
+      margin-bottom: 2.2rem;
+      color: #e6e9ec;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      height: 100%;
+    }
+
+    .hero-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #090e14 0%, rgba(9, 14, 20, 0.35) 22%, rgba(9, 14, 20, 0) 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      max-height: 440px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent-blue);
+      color: var(--text-light);
+      padding: 0.85rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-hero-secondary {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--text-light);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 2px solid var(--accent-green);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-hero-secondary:hover {
+      background-color: var(--accent-green);
+      color: #000000;
+    }
+
+    .hero-subnav {
+      max-width: 1280px;
+      margin: 3.5rem auto 0;
+      width: 100%;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-subnav a {
+      color: #cccccc;
+      transition: color 0.2s;
+    }
+
+    .hero-subnav a:hover {
+      color: var(--accent-green);
+    }
+
+    /* SECCIONES GENERALES */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      color: var(--text-dark);
+    }
+
+    /* LO ÚLTIMO EN DS CONSULTORES */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-light);
+      border: 1px solid #e5e5e5;
+      border-top: 4px solid var(--accent-green);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+
+    .card-tag {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-blue);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-footer {
+      font-size: 0.85rem;
+      color: #777;
+      font-weight: 600;
+    }
+
+    /* NUESTROS SERVICIOS */
+    .services-section {
+      background-color: var(--bg-gray);
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .services-header .section-title {
+      margin-bottom: 0;
+    }
+
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .slider-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #999;
+      background: transparent;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .slider-btn:hover {
+      background: var(--bg-section-dark);
+      color: var(--text-light);
+      border-color: var(--bg-section-dark);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-box {
+      background-color: var(--bg-section-dark);
+      color: var(--text-light);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid transparent;
+      transition: border-color 0.25s ease;
+    }
+
+    .service-box.active {
+      border-color: var(--accent-green);
+    }
+
+    .service-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--accent-green);
+    }
+
+    .service-box p {
+      font-size: 0.95rem;
+      color: #d4d4d4;
+      margin-bottom: 2rem;
+    }
+
+    .link-arrow {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .link-arrow:hover {
+      color: var(--accent-green);
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      background-color: var(--accent-blue);
+      color: var(--text-light);
+    }
+
+    .newsletter-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .newsletter h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .newsletter p {
+      max-width: 650px;
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+
+    .btn-white {
+      background-color: var(--bg-light);
+      color: var(--accent-blue);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn-white:hover {
+      opacity: 0.9;
+    }
+
+    /* CARRERA EN DS CONSULTORES */
+    .careers {
+      background-color: var(--bg-light);
+    }
+
+    .careers-box {
+      max-width: 820px;
+    }
+
+    .careers-label {
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      letter-spacing: 1px;
+    }
+
+    .careers h2 {
+      font-size: 2.4rem;
+      font-weight: 300;
+      margin: 0.5rem 0 1.2rem;
+    }
+
+    .careers p {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 2rem;
+    }
+
+    .careers-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .btn-outline {
+      border: 2px solid var(--text-dark);
+      padding: 0.75rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: transparent;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--text-dark);
+      color: var(--text-light);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--bg-dark);
+      color: var(--text-muted);
+      padding: 4rem 2rem 2rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid #222;
+      padding-bottom: 3rem;
+    }
+
+    .footer-col h4 {
+      color: var(--text-light);
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.65rem;
+    }
+
+    .footer-col ul a:hover,
+    .footer-col ul button:hover {
+      color: var(--text-light);
+      text-decoration: underline;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+    }
+
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #ccc;
+    }
+
+    .legal-links a:hover {
+      text-decoration: underline;
+    }
+
+    .legal-text {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #888;
+    }
+
+    /* MODAL DE CONTACTO, COTIZACIÓN Y VACANTES */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      color: var(--text-dark);
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-top: 5px solid var(--accent-green);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      padding: 2rem;
+      position: relative;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-blue);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-title {
+      font-size: 1.65rem;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--text-dark);
+    }
+
+    .modal-close {
+      background: #f2f2f2;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #333;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover {
+      background: #e0e0e0;
+    }
+
+    /* PESTAÑAS DEL MODAL */
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #e0e0e0;
+      margin-bottom: 1.5rem;
+      gap: 0.5rem;
+    }
+
+    .modal-tab {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.65rem 1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .modal-tab.active {
+      color: var(--text-dark);
+      border-bottom-color: var(--accent-green);
+    }
+
+    /* LISTA DE VACANTES EN PESTAÑA */
+    .vacancies-panel {
+      display: none;
+    }
+
+    .vacancies-panel.active {
+      display: block;
+    }
+
+    .vacancies-intro {
+      font-size: 0.92rem;
+      color: #555;
+      margin-bottom: 1.25rem;
+    }
+
+    .vacancy-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .vacancy-card {
+      border: 1px solid #e2e2e2;
+      border-left: 4px solid var(--accent-blue);
+      padding: 1.15rem 1.25rem;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .vacancy-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .vacancy-card h3 {
+      font-size: 1.1rem;
+      color: var(--text-dark);
+    }
+
+    .vacancy-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .vacancy-badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      background: #e9f2f7;
+      color: var(--accent-blue-hover);
+    }
+
+    .vacancy-badge.green {
+      background: rgba(134, 188, 37, 0.2);
+      color: #3f6205;
+    }
+
+    .vacancy-card p {
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .vacancy-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.25rem;
+    }
+
+    .btn-apply {
+      background-color: var(--accent-green);
+      color: #000000;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-apply:hover {
+      opacity: 0.9;
+    }
+
+    /* CAMPOS DEL FORMULARIO */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1rem;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: #222;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      background-color: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 118, 168, 0.14);
+    }
+
+    .form-group input.invalid,
+    .form-group select.invalid,
+    .form-group textarea.invalid {
+      border-color: #d93025;
+    }
+
+    .error-msg {
+      color: #d93025;
+      font-size: 0.78rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .form-group.has-error .error-msg {
+      display: block;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: #444;
+      margin-bottom: 1.25rem;
+    }
+
+    .checkbox-row input {
+      margin-top: 0.22rem;
+      width: auto;
+    }
+
+    .modal-footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-cancel {
+      background: #f2f2f2;
+      color: #222;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-cancel:hover {
+      background: #e4e4e4;
+    }
+
+    /* ESTADO DE ÉXITO */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .success-state.visible {
+      display: block;
+    }
+
+    .success-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(134, 188, 37, 0.18);
+      color: #4b7308;
+      font-size: 1.75rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .success-summary {
+      background: #f8f9fa;
+      border-left: 4px solid var(--accent-green);
+      padding: 1rem;
+      margin: 1.25rem 0 1.5rem;
+      text-align: left;
+      font-size: 0.88rem;
+      color: #333;
+    }
+
+    @media (max-width: 900px) {
+      .hero-main {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-image {
+        justify-content: center;
+      }
+
+      .hero-image img {
+        max-width: 440px;
+        max-height: 360px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">DS Consultores<span class="dot">.</span></a>
+      <ul class="nav-links">
+        <li><a href="#servicios">Qué hacemos</a></li>
+        <li><a href="#insights">Lo último en DS Consultores</a></li>
+        <li><a href="#carreras">Trabaja con nosotros</a></li>
+        <li><a href="#contacto">Contáctanos</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="location-pill">Chile (ES)</span>
+        <button type="button" class="btn-nav-quote" data-open-modal="cotizacion">Cotizar</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO PRINCIPAL -->
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-content">
+        <h1>"El futuro de tu negocio se construye con decisiones inteligentes."</h1>
+        <p class="subtitle">Together makes progress</p>
+        <div class="hero-cta-group">
+          <a href="#insights" class="btn-primary">Conocer más</a>
+          <button type="button" class="btn-hero-secondary" data-open-modal="cotizacion">Solicitar Cotización</button>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="foto pagina web.png" alt="David Sepúlveda - CEO de DS Consultores">
+      </div>
+    </div>
+
+    <div class="hero-subnav">
+      <a href="#insights">Quiénes somos</a>
+      <a href="#servicios">Qué hacemos</a>
+      <a href="#carreras">Trabaja con nosotros</a>
+    </div>
+  </section>
+
+  <!-- LO ÚLTIMO EN DS CONSULTORES -->
+  <section id="insights">
+    <div class="container">
+      <h2 class="section-title">Lo último en DS Consultores</h2>
+      <div class="insights-grid">
+        <article class="card">
+          <div>
+            <span class="card-tag">¿Quién es nuestro CEO?</span>
+            <h3>David Sepúlveda — CEO &amp; Fundador</h3>
+            <p>Ejecutivo especialista en Gestión de Operaciones, Control de Gestión y Business Intelligence, con amplia experiencia liderando procesos críticos y transformación analítica en empresas de logística, banca, retail y consultoría. Como CEO de DS Consultores, impulsa una filosofía de trabajo basada en datos, excelencia operacional y mejora continua, ayudando a las empresas a convertir información compleja en decisiones estratégicas de alto impacto.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Historia DS Consultores</span>
+            <h3>Nuestra Historia: Innovación y estrategia desde 2024</h3>
+            <p>Fundada en 2024, DS Consultores nació con el propósito de transformar la manera en que las empresas gestionan sus operaciones y aprovechan sus datos. Lo que comenzó como una iniciativa enfocada en aportar claridad analítica y rigor operacional, evolucionó rápidamente hacia una firma integral de consultoría en Business Intelligence, optimización logística, soluciones SAP y atracción de talento, acompañando a organizaciones en su camino hacia la eficiencia y el crecimiento sostenible.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="card-tag">Nuestro enfoque</span>
+            <h3>Datos, procesos y ejecución con impacto medible</h3>
+            <p>Combinamos análisis operacional, inteligencia de negocios y control de gestión para que cada decisión se respalde en información confiable. Trabajamos codo a codo con los equipos para ordenar procesos, detectar desvíos y sostener mejoras en el tiempo.</p>
+          </div>
+          <div class="card-footer">Ver noticia →</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTROS SERVICIOS -->
+  <section id="servicios" class="services-section">
+    <div class="container">
+      <div class="services-header">
+        <h2 class="section-title">Nuestros servicios</h2>
+        <div class="slider-controls">
+          <button type="button" class="slider-btn" id="prevBtn" aria-label="Anterior">‹</button>
+          <span id="slideCounter" style="font-weight: 600; font-size: 0.9rem;">1 / 4</span>
+          <button type="button" class="slider-btn" id="nextBtn" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        <div class="service-box active">
+          <div>
+            <h3>Asesoría BI</h3>
+            <p>En nuestra consultoría de Power BI convertimos información compleja y desordenada en claridad absoluta para tu gerencia y equipos operativos. No solo creamos gráficos atractivos; construimos modelos de datos sólidos que impulsan la rentabilidad y detectan oportunidades ocultas en tu negocio.</p>
+          </div>
+          <button type="button" class="link-arrow" data-open-modal="cotizacion" data-service="Asesoría BI (Power BI)">Solicitar asesoría →</button>
+        </div>
+
+        <div class="service-box">
+          <div>
+            <h3>Atracción de talentos</h3>
+            <p>El talento correcto cambia el rumbo de tu empresa. Conectamos tu organización con los perfiles clave que impulsan resultados reales, combinando análisis de mercado, evaluación estratégica y selección de alta precisión.</p>
+          </div>
+          <button type="button" class="link-arrow" data-open-modal="cotizacion" data-service="Atracción de talentos">Solicitar asesoría →</button>
+        </div>
+
+        <div class="service-box">
+          <div>
+            <h3>Asesorías logísticas</h3>
+            <p>Deja de apagar incendios operativos; toma el control de tu cadena logística. Diagnosticamos cuellos de botella, rediseñamos rutas y procesos de inventario, y convertimos tu operación en una ventaja competitiva medible.</p>
+          </div>
+          <button type="button" class="link-arrow" data-open-modal="cotizacion" data-service="Asesorías logísticas">Solicitar asesoría →</button>
+        </div>
+
+        <div class="service-box">
+          <div>
+            <h3>Asesoría SAP</h3>
+            <p>Haz que SAP trabaje a favor de tu negocio, no al revés. Optimizamos procesos, integramos módulos y eliminamos fricciones operativas para que tu sistema ERP impulse el crecimiento real de tu empresa.</p>
+          </div>
+          <button type="button" class="link-arrow" data-open-modal="cotizacion" data-service="Asesoría SAP">Solicitar asesoría →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRERA EN DS CONSULTORES -->
+  <section id="carreras" class="careers">
+    <div class="container">
+      <div class="careers-box">
+        <span class="careers-label">Carrera en DS Consultores</span>
+        <h2>Trabaja con nosotros</h2>
+        <p>Decidir qué carrera es mejor para ti es más que simplemente “conseguir el trabajo”. Es encontrar un lugar donde sabes que marcas la diferencia cada día, donde puedes ser tu yo más auténtico. Es elegir qué impacto crear.</p>
+        <div class="careers-links">
+          <button type="button" class="btn-outline" data-open-modal="vacantes">Tu carrera en DS Consultores</button>
+          <button type="button" class="btn-outline" data-open-modal="vacantes">Ver vacantes</button>
+          <button type="button" class="btn-outline" data-open-modal="contacto">Hablar con nuestro equipo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Contáctanos</h4>
+          <ul>
+            <li><button type="button" class="footer-link-btn" data-open-modal="contacto">Póngase en contacto</button></li>
+            <li><button type="button" class="footer-link-btn" data-open-modal="vacantes">Explorar carreras</button></li>
+            <li><a href="#contacto">Ver ubicaciones</a></li>
+            <li><button type="button" class="footer-link-btn" data-open-modal="cotizacion">Solicitud de Cotización</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Más sobre DS Consultores</h4>
+          <ul>
+            <li><a href="#insights">Quiénes somos</a></li>
+            <li><a href="#servicios">Qué hacemos</a></li>
+            <li><a href="#insights">Nuestra perspectiva</a></li>
+            <li><a href="#carreras">Alumni</a></li>
+            <li><a href="#insights">Eventos</a></li>
+            <li><a href="#insights">Sala de Prensa</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ética y Cumplimiento</h4>
+          <ul>
+            <li><a href="#contacto">Reglamento Interno: Prácticas Profesionales</a></li>
+            <li><a href="#contacto">Código de Ética y Conducta</a></li>
+            <li><a href="#contacto">Código de Conducta para Proveedores</a></li>
+            <li><a href="#contacto">Principios Globales de Ética Profesional</a></li>
+            <li><a href="#contacto">Canal de Denuncias</a></li>
+            <li><a href="#contacto">Declaración de Privacidad NAVEX</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legal-links">
+        <a href="#contacto">Términos de Uso</a>
+        <a href="#contacto">Aviso de Cookies</a>
+        <a href="#contacto">Privacidad</a>
+      </div>
+
+      <p class="legal-text">
+        DS Consultores se refiere a una o más de DS Consultores Global Limited ("DSGL"), su red global de firmas miembro, y sus entidades relacionadas (colectivamente, la "organización DS Consultores"). Cada firma miembro y entidad relacionada es una entidad legalmente separada e independiente, que no puede obligarse ni vincularse entre sí con respecto a terceros.
+        <br>© 2026 DS Consultores. Para obtener más información, póngase en contacto con DS Consultores Global.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL FUNCIONAL DE CONTACTO, COTIZACIÓN Y VACANTES -->
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="modalKicker">DS Consultores Chile</span>
+          <h2 class="modal-title" id="modalHeading">Solicitud de Cotización</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar ventana">✕</button>
+      </div>
+
+      <!-- PESTAÑAS -->
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-tab="cotizacion" role="tab" aria-selected="true">Solicitud de Cotización</button>
+        <button type="button" class="modal-tab" data-tab="contacto" role="tab" aria-selected="false">Contacto General</button>
+        <button type="button" class="modal-tab" data-tab="vacantes" role="tab" aria-selected="false">Vacantes</button>
+      </div>
+
+      <!-- PESTAÑA DE VACANTES DISPONIBLES (4 VACANTES) -->
+      <div class="vacancies-panel" id="vacanciesPanel">
+        <p class="vacancies-intro">
+          Explora nuestras oportunidades abiertas en <strong>DS Consultores Chile</strong>. Selecciona el cargo de tu interés para enviar tu postulación directamente a nuestro equipo.
+        </p>
+
+        <div class="vacancy-list">
+          <article class="vacancy-card">
+            <div class="vacancy-top">
+              <h3>Consultor/a Senior Power BI &amp; Data Analytics</h3>
+              <div class="vacancy-badges">
+                <span class="vacancy-badge">Híbrido · Chile</span>
+                <span class="vacancy-badge green">Business Intelligence</span>
+              </div>
+            </div>
+            <p>Modelado dimensional, DAX avanzado, Power Query, integración con SQL/ERP y diseño de tableros ejecutivos orientados a rentabilidad y control de gestión.</p>
+            <div class="vacancy-actions">
+              <button type="button" class="btn-apply" data-apply-vacancy="Consultor/a Senior Power BI & Data Analytics">Postular a este cargo →</button>
+            </div>
+          </article>
+
+          <article class="vacancy-card">
+            <div class="vacancy-top">
+              <h3>Ingeniero/a de Optimización Logística &amp; Supply Chain</h3>
+              <div class="vacancy-badges">
+                <span class="vacancy-badge">Híbrido / Terreno</span>
+                <span class="vacancy-badge green">Operaciones y Logística</span>
+              </div>
+            </div>
+            <p>Levantamiento de procesos, detección de cuellos de botella, gestión de inventarios, ruteo y mejora continua en operaciones de distribución, retail y logística.</p>
+            <div class="vacancy-actions">
+              <button type="button" class="btn-apply" data-apply-vacancy="Ingeniero/a de Optimización Logística & Supply Chain">Postular a este cargo →</button>
+            </div>
+          </article>
+
+          <article class="vacancy-card">
+            <div class="vacancy-top">
+              <h3>Consultor/a Funcional SAP (MM / SD / FI)</h3>
+              <div class="vacancy-badges">
+                <span class="vacancy-badge">Remoto / Híbrido</span>
+                <span class="vacancy-badge green">Soluciones SAP</span>
+              </div>
+            </div>
+            <p>Optimización de flujos operativos en SAP, levantamiento de requerimientos, integración de módulos y soporte evolutivo para clientes de mediana y gran empresa.</p>
+            <div class="vacancy-actions">
+              <button type="button" class="btn-apply" data-apply-vacancy="Consultor/a Funcional SAP (MM / SD / FI)">Postular a este cargo →</button>
+            </div>
+          </article>
+
+          <article class="vacancy-card">
+            <div class="vacancy-top">
+              <h3>Especialista en Atracción de Talento &amp; Headhunting</h3>
+              <div class="vacancy-badges">
+                <span class="vacancy-badge">Híbrido · Chile</span>
+                <span class="vacancy-badge green">Capital Humano</span>
+              </div>
+            </div>
+            <p>Búsqueda estratégica de perfiles técnicos, analíticos y de liderazgo, mapeo de mercado laboral, entrevistas por competencias y acompañamiento a clientes.</p>
+            <div class="vacancy-actions">
+              <button type="button" class="btn-apply" data-apply-vacancy="Especialista en Atracción de Talento & Headhunting">Postular a este cargo →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- FORMULARIO (COTIZACIÓN / CONTACTO / POSTULACIÓN) -->
+      <form id="dsLeadForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Nombre y Apellido *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Ej. Camila Rojas" required>
+            <span class="error-msg">Ingresa tu nombre completo.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="corpEmail">Correo electrónico *</label>
+            <input type="email" id="corpEmail" name="corpEmail" placeholder="nombre@empresa.cl" required>
+            <span class="error-msg">Ingresa un correo electrónico válido.</span>
+          </div>
+
+          <div class="form-group" id="companyFieldGroup">
+            <label for="companyName" id="companyLabel">Empresa / Organización *</label>
+            <input type="text" id="companyName" name="companyName" placeholder="Ej. Inversiones del Sur SpA" required>
+            <span class="error-msg" id="companyError">Indica el nombre de tu empresa.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Teléfono de contacto</label>
+            <input type="tel" id="phone" name="phone" placeholder="+56 9 1234 5678">
+          </div>
+
+          <div class="form-group" id="vacancyFieldGroup" style="display: none;">
+            <label for="vacancySelect">Vacante de interés *</label>
+            <select id="vacancySelect" name="vacancySelect">
+              <option value="">Selecciona una vacante...</option>
+              <option value="Consultor/a Senior Power BI & Data Analytics">Consultor/a Senior Power BI &amp; Data Analytics</option>
+              <option value="Ingeniero/a de Optimización Logística & Supply Chain">Ingeniero/a de Optimización Logística &amp; Supply Chain</option>
+              <option value="Consultor/a Funcional SAP (MM / SD / FI)">Consultor/a Funcional SAP (MM / SD / FI)</option>
+              <option value="Especialista en Atracción de Talento & Headhunting">Especialista en Atracción de Talento &amp; Headhunting</option>
+            </select>
+            <span class="error-msg">Selecciona la vacante a la que deseas postular.</span>
+          </div>
+
+          <div class="form-group" id="serviceFieldGroup">
+            <label for="serviceSelect">Práctica o Servicio *</label>
+            <select id="serviceSelect" name="serviceSelect">
+              <option value="">Selecciona un área...</option>
+              <option value="Asesoría BI (Power BI)">Asesoría BI</option>
+              <option value="Atracción de talentos">Atracción de talentos</option>
+              <option value="Asesorías logísticas">Asesorías logísticas</option>
+              <option value="Asesoría SAP">Asesoría SAP</option>
+            </select>
+            <span class="error-msg">Selecciona un servicio de interés.</span>
+          </div>
+
+          <div class="form-group" id="budgetFieldGroup">
+            <label for="budgetRange">Alcance o Presupuesto Estimado</label>
+            <select id="budgetRange" name="budgetRange">
+              <option value="Por definir en reunión">Por definir en reunión</option>
+              <option value="Menos de UF 500">Menos de UF 500</option>
+              <option value="UF 500 – UF 1.500">UF 500 – UF 1.500</option>
+              <option value="Más de UF 1.500">Más de UF 1.500</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="projectDetails" id="detailsLabel">Detalle de tu requerimiento *</label>
+            <textarea id="projectDetails" name="projectDetails" rows="4" placeholder="Cuéntanos brevemente los objetivos, plazos o desafíos de tu organización..." required></textarea>
+            <span class="error-msg" id="detailsError">Describe brevemente tu consulta o requerimiento.</span>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="privacyConsent" required>
+          <span>Acepto la Política de Privacidad de DS Consultores Chile y autorizo el tratamiento de mis datos para responder esta solicitud. *</span>
+        </label>
+        <div class="error-msg" id="consentError" style="margin-top: -0.9rem; margin-bottom: 1rem;">Debes aceptar la política de privacidad para continuar.</div>
+
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-cancel" id="cancelModalBtn">Cancelar</button>
+          <button type="submit" class="btn-primary" id="submitFormBtn">Enviar Solicitud</button>
+        </div>
+      </form>
+
+      <!-- PANTALLA DE CONFIRMACIÓN -->
+      <div class="success-state" id="formSuccessState">
+        <div class="success-badge">✓</div>
+        <h3 style="font-size: 1.5rem; font-weight: 500; margin-bottom: 0.5rem;">¡Solicitud recibida con éxito!</h3>
+        <p style="color: #555; font-size: 0.95rem;">Un especialista de <strong>DS Consultores Chile</strong> revisará tu información y se pondrá en contacto contigo a la brevedad.</p>
+        <div class="success-summary" id="successSummaryBox"></div>
+        <button type="button" class="btn-primary" id="doneSuccessBtn">Volver al sitio</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+ <script>
+    // Carrusel de servicios
+    const boxes = document.querySelectorAll('.service-box');
+    const counter = document.getElementById('slideCounter');
+    let current = 0;
+
+    function updateSlide(index) {
+      if (!boxes.length) return;
+      current = ((index % boxes.length) + boxes.length) % boxes.length;
+      boxes.forEach((box, i) => box.classList.toggle('active', i === current));
+      if (counter) {
+        counter.textContent = `${current + 1} / ${boxes.length}`;
+      }
+    }
+
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        updateSlide(current - 1);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        updateSlide(current + 1);
+      });
+    }
+
+    // URL de Google Apps Script conectada a Google Sheets (SOLO para cotizaciones)
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbza18aYnUAXxEzU01XlASoqbXruMnfA2gwhSTuzbGHaNPifFP8ogAZVr27efkacq0UeNg/exec';
+
+    const modal = document.getElementById('contactModal');
+    const modalHeading = document.getElementById('modalHeading');
+    const modalTabs = document.querySelectorAll('.modal-tab');
+    const vacanciesPanel = document.getElementById('vacanciesPanel');
+    const form = document.getElementById('dsLeadForm');
+    const successState = document.getElementById('formSuccessState');
+    const summaryBox = document.getElementById('successSummaryBox');
+
+    const companyFieldGroup = document.getElementById('companyFieldGroup');
+    const companyLabel = document.getElementById('companyLabel');
+    const companyInput = document.getElementById('companyName');
+    const companyError = document.getElementById('companyError');
+
+    const vacancyFieldGroup = document.getElementById('vacancyFieldGroup');
+    const vacancySelect = document.getElementById('vacancySelect');
+
+    const serviceFieldGroup = document.getElementById('serviceFieldGroup');
+    const budgetFieldGroup = document.getElementById('budgetFieldGroup');
+    const serviceSelect = document.getElementById('serviceSelect');
+
+    const detailsLabel = document.getElementById('detailsLabel');
+    const projectDetails = document.getElementById('projectDetails');
+    const detailsError = document.getElementById('detailsError');
+    const submitFormBtn = document.getElementById('submitFormBtn');
+
+    let currentMode = 'cotizacion';
+
+    function setModalMode(mode, options = {}) {
+      currentMode = mode;
+
+      modalTabs.forEach((tab) => {
+        const isSelected = tab.dataset.tab === mode;
+        tab.classList.toggle('active', isSelected);
+        tab.setAttribute('aria-selected', String(isSelected));
+      });
+
+      if (mode === 'vacantes') {
+        if (modalHeading) modalHeading.textContent = 'Vacantes Disponibles';
+        if (vacanciesPanel) vacanciesPanel.classList.add('active');
+        if (form) form.style.display = 'none';
+      } else {
+        if (vacanciesPanel) vacanciesPanel.classList.remove('active');
+        if (form && (!successState || !successState.classList.contains('visible'))) {
+          form.style.display = 'block';
+        }
+      }
+
+      if (mode === 'cotizacion') {
+        if (modalHeading) modalHeading.textContent = 'Solicitud de Cotización';
+        if (companyFieldGroup) companyFieldGroup.style.display = 'flex';
+        if (companyLabel) companyLabel.textContent = 'Empresa / Organización *';
+        if (companyInput) companyInput.placeholder = 'Ej. Inversiones del Sur SpA';
+        if (companyError) companyError.textContent = 'Indica el nombre de tu empresa.';
+
+        if (vacancyFieldGroup) vacancyFieldGroup.style.display = 'none';
+        if (serviceFieldGroup) serviceFieldGroup.style.display = 'flex';
+        if (budgetFieldGroup) budgetFieldGroup.style.display = 'flex';
+
+        if (detailsLabel) detailsLabel.textContent = 'Detalle de tu requerimiento *';
+        if (projectDetails) projectDetails.placeholder = 'Cuéntanos brevemente los objetivos, plazos o desafíos de tu organización...';
+        if (detailsError) detailsError.textContent = 'Describe brevemente tu consulta o requerimiento.';
+        if (submitFormBtn) submitFormBtn.textContent = 'Enviar Solicitud de Cotización';
+      } else if (mode === 'contacto') {
+        if (modalHeading) modalHeading.textContent = 'Póngase en contacto con DS Consultores';
+        if (companyFieldGroup) companyFieldGroup.style.display = 'flex';
+        if (companyLabel) companyLabel.textContent = 'Empresa / Organización *';
+        if (companyInput) companyInput.placeholder = 'Ej. Inversiones del Sur SpA';
+        if (companyError) companyError.textContent = 'Indica el nombre de tu empresa.';
+
+        if (vacancyFieldGroup) vacancyFieldGroup.style.display = 'none';
+        if (serviceFieldGroup) serviceFieldGroup.style.display = 'none';
+        if (budgetFieldGroup) budgetFieldGroup.style.display = 'none';
+
+        if (detailsLabel) detailsLabel.textContent = 'Detalle de tu requerimiento *';
+        if (projectDetails) projectDetails.placeholder = 'Cuéntanos brevemente los objetivos, plazos o desafíos de tu organización...';
+        if (detailsError) detailsError.textContent = 'Describe brevemente tu consulta o requerimiento.';
+        if (submitFormBtn) submitFormBtn.textContent = 'Enviar Mensaje';
+      } else if (mode === 'postulacion') {
+        if (modalHeading) modalHeading.textContent = 'Postulación a Vacante';
+        if (companyFieldGroup) companyFieldGroup.style.display = 'flex';
+        if (companyLabel) companyLabel.textContent = 'Enlace LinkedIn o Portafolio *';
+        if (companyInput) companyInput.placeholder = 'Ej. https://www.linkedin.com/in/tu-perfil';
+        if (companyError) companyError.textContent = 'Indica tu enlace de LinkedIn o portafolio.';
+
+        if (vacancyFieldGroup) vacancyFieldGroup.style.display = 'flex';
+        if (serviceFieldGroup) serviceFieldGroup.style.display = 'none';
+        if (budgetFieldGroup) budgetFieldGroup.style.display = 'none';
+
+        if (detailsLabel) detailsLabel.textContent = 'Experiencia relevante y disponibilidad *';
+        if (projectDetails) projectDetails.placeholder = 'Resume tu experiencia en el cargo, herramientas que dominas y disponibilidad...';
+        if (detailsError) detailsError.textContent = 'Cuéntanos brevemente tu experiencia y disponibilidad.';
+        if (submitFormBtn) submitFormBtn.textContent = 'Enviar Postulación';
+      }
+
+      if (options.service && serviceSelect) {
+        serviceSelect.value = options.service;
+      }
+      if (options.vacancy && vacancySelect) {
+        vacancySelect.value = options.vacancy;
+      }
+
+      clearValidationErrors();
+    }
+
+    function openModal(mode = 'cotizacion', options = {}) {
+      if (successState) successState.classList.remove('visible');
+      setModalMode(mode, options);
+      if (modal) modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      if (mode !== 'vacantes') {
+        const fullNameInput = document.getElementById('fullName');
+        if (fullNameInput) fullNameInput.focus();
+      }
+    }
+
+    function closeModal() {
+      if (modal) modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function clearValidationErrors() {
+      if (!form) return;
+      form.querySelectorAll('.form-group').forEach((g) => g.classList.remove('has-error'));
+      form.querySelectorAll('input, select, textarea').forEach((el) => el.classList.remove('invalid'));
+      const consentError = document.getElementById('consentError');
+      if (consentError) consentError.style.display = 'none';
+    }
+
+    function markFieldInvalid(el) {
+      if (!el) return;
+      el.classList.add('invalid');
+      const group = el.closest('.form-group');
+      if (group) group.classList.add('has-error');
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const mode = trigger.getAttribute('data-open-modal') || 'cotizacion';
+        const service = trigger.getAttribute('data-service') || '';
+        const vacancy = trigger.getAttribute('data-vacancy') || '';
+        openModal(mode, { service, vacancy });
+      });
+    });
+
+    document.querySelectorAll('[data-apply-vacancy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vacancyName = btn.getAttribute('data-apply-vacancy') || '';
+        openModal('postulacion', { vacancy: vacancyName });
+      });
+    });
+
+    modalTabs.forEach((tab) => {
+      tab.addEventListener('click', () => setModalMode(tab.dataset.tab));
+    });
+
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const doneSuccessBtn = document.getElementById('doneSuccessBtn');
+
+    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+    if (cancelModalBtn) cancelModalBtn.addEventListener('click', closeModal);
+    if (doneSuccessBtn) {
+      doneSuccessBtn.addEventListener('click', () => {
+        if (form) form.reset();
+        closeModal();
+      });
+    }
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    // Validación y envío (Google Sheets se usa ÚNICAMENTE en cotizaciones)
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearValidationErrors();
+
+        let isValid = true;
+        const fullName = document.getElementById('fullName');
+        const corpEmail = document.getElementById('corpEmail');
+        const phoneInput = document.getElementById('phone');
+        const budgetRange = document.getElementById('budgetRange');
+        const privacyConsent = document.getElementById('privacyConsent');
+
+        if (!fullName || !fullName.value.trim()) {
+          markFieldInvalid(fullName);
+          isValid = false;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!corpEmail || !emailRegex.test(corpEmail.value.trim())) {
+          markFieldInvalid(corpEmail);
+          isValid = false;
+        }
+
+        if (!companyInput || !companyInput.value.trim()) {
+          markFieldInvalid(companyInput);
+          isValid = false;
+        }
+
+        if (currentMode === 'cotizacion' && (!serviceSelect || !serviceSelect.value)) {
+          markFieldInvalid(serviceSelect);
+          isValid = false;
+        }
+
+        if (currentMode === 'postulacion' && (!vacancySelect || !vacancySelect.value)) {
+          markFieldInvalid(vacancySelect);
+          isValid = false;
+        }
+
+        if (!projectDetails || !projectDetails.value.trim()) {
+          markFieldInvalid(projectDetails);
+          isValid = false;
+        }
+
+        if (!privacyConsent || !privacyConsent.checked) {
+          const consentError = document.getElementById('consentError');
+          if (consentError) consentError.style.display = 'block';
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        const refCode = 'DS-' + Math.floor(100000 + Math.random() * 900000);
+        const isCotizacion = currentMode === 'cotizacion';
+        const isPostulacion = currentMode === 'postulacion';
+
+        const tipoLabel = isCotizacion
+          ? 'Cotización'
+          : isPostulacion
+            ? 'Postulación Vacante'
+            : 'Contacto General';
+
+        const selectedService = isCotizacion && serviceSelect ? serviceSelect.value : tipoLabel;
+        const selectedVacancy = isPostulacion && vacancySelect ? vacancySelect.value : 'No aplica';
+        const selectedBudget = isCotizacion && budgetRange && budgetRange.value ? budgetRange.value : 'No especificado';
+        const phoneValue = phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : 'No indicado';
+
+        const payload = {
+          refCode,
+          tipo: tipoLabel,
+          nombre: fullName.value.trim(),
+          correo: corpEmail.value.trim(),
+          telefono: phoneValue,
+          empresa: companyInput.value.trim(),
+          servicio: selectedService,
+          vacante: selectedVacancy,
+          presupuesto: selectedBudget,
+          detalles: projectDetails.value.trim(),
+          fecha: new Date().toISOString()
+        };
+
+        const originalBtnText = submitFormBtn ? submitFormBtn.textContent : 'Enviar';
+        if (submitFormBtn) {
+          submitFormBtn.disabled = true;
+          submitFormBtn.textContent = 'Enviando...';
+        }
+
+        try {
+          if (isCotizacion) {
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('TU_SCRIPT_ID')) {
+              throw new Error('URL de Google Apps Script no configurada.');
+            }
+
+            await fetch(GOOGLE_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+          }
+
+          let extraSummary = `<div><strong>Tipo de consulta:</strong> Contacto General</div>`;
+          if (isCotizacion) {
+            extraSummary = `
+              <div><strong>Servicio:</strong> ${escapeHtml(selectedService)}</div>
+              <div><strong>Presupuesto estimado:</strong> ${escapeHtml(selectedBudget)}</div>
+            `;
+          } else if (isPostulacion) {
+            extraSummary = `
+              <div><strong>Vacante:</strong> ${escapeHtml(selectedVacancy)}</div>
+              <div><strong>Perfil / LinkedIn:</strong> ${escapeHtml(payload.empresa)}</div>
+            `;
+          }
+
+          if (summaryBox) {
+            summaryBox.innerHTML = `
+              <div><strong>N° de seguimiento:</strong> ${escapeHtml(refCode)}</div>
+              <div><strong>Nombre:</strong> ${escapeHtml(payload.nombre)}</div>
+              <div><strong>Correo:</strong> ${escapeHtml(payload.correo)}</div>
+              <div><strong>Teléfono:</strong> ${escapeHtml(payload.telefono)}</div>
+              ${extraSummary}
+            `;
+          }
+
+          form.style.display = 'none';
+          if (vacanciesPanel) vacanciesPanel.classList.remove('active');
+          if (successState) successState.classList.add('visible');
+        } catch (err) {
+          console.error('Error al procesar el formulario:', err);
+          alert('No se pudo registrar la cotización en Google Sheets. Verifica la URL y los permisos de despliegue de Apps Script.');
+        } finally {
+          if (submitFormBtn) {
+            submitFormBtn.disabled = false;
+            submitFormBtn.textContent = originalBtnText;
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
